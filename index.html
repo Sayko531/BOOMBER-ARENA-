@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BOMBER ARENA | By Abubakr</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="logo">💣 BOMBER <span>ARENA</span></div>
+        <div class="top-tag">20 LEVELS • 2D BATTLE</div>
+      </header>
+      <section id="menuScreen" class="screen menu-screen">
+        <div class="lobby-shell">
+          <div class="lobby-hero">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-topline">
+              <span class="live-dot"></span> THE BATTLE IS WAITING
+            </div>
+            <div class="hero-copy">
+              <div class="eyebrow">WELCOME TO THE BATTLE WORLD</div>
+              <h1>BOMBER<br /><span>ARENA</span></h1>
+              <p>Drop bombs. Outsmart rivals. Become the arena champion.</p>
+              <div class="hero-badges">
+                <span>✦ 20 CHALLENGES</span><span>✦ 4 WORLDS</span
+                ><span>✦ SMART BOTS</span>
+              </div>
+              <div class="hero-actions">
+                <button id="playBtn" class="main-btn">
+                  BATTLE NOW <span>➜</span>
+                </button>
+                <button id="levelsBtn" class="secondary-btn">
+                  WORLD MAP <span>▦</span>
+                </button>
+              </div>
+            </div>
+            <div class="hero-character-wrap">
+              <div class="character-platform">
+                <div class="platform-ring"></div>
+                <div class="platform-light"></div>
+              </div>
+              <canvas
+                id="menuCharacterPreview"
+                width="220"
+                height="220"
+                aria-label="Selected fighter preview"
+              ></canvas>
+              <div class="fighter-label">
+                <span>YOUR FIGHTER</span
+                ><strong id="menuSkinName">SHADOW NINJA</strong>
+              </div>
+            </div>
+            <div class="hero-spark spark-a">✦</div>
+            <div class="hero-spark spark-b">✧</div>
+            <div class="hero-spark spark-c">✦</div>
+          </div>
+          <div class="lobby-sidebar">
+            <div class="profile-card">
+              <div class="profile-head">
+                <div class="profile-avatar">⚔</div>
+                <div>
+                  <small>PLAYER PROFILE</small><strong>ARENA ROOKIE</strong>
+                </div>
+                <span class="profile-level" id="xpLevel">1</span>
+              </div>
+              <div class="profile-xp">
+                <div class="xp-label">
+                  <span>EXPERIENCE</span><b><span id="xpReadout">0</span> XP</b>
+                </div>
+                <div class="xp-track"><i id="menuXpBar"></i></div>
+              </div>
+              <div class="wallet-row">
+                <div class="wallet-item">
+                  <span>🪙</span>
+                  <div><small>COINS</small><b id="coinReadout">0</b></div>
+                </div>
+                <div class="wallet-item">
+                  <span>🏆</span>
+                  <div>
+                    <small>BEST UNLOCK</small
+                    ><b id="menuProgress">LEVEL 1 / 20</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lobby-card fighter-card">
+              <div class="card-heading">
+                <span>FIGHTER GARAGE</span><span>✦</span>
+              </div>
+              <p>Choose a look for your next battle.</p>
+              <button id="skinsBtn" class="lobby-link">
+                <span>CHANGE CHARACTER</span><b>➜</b>
+              </button>
+            </div>
+            <div class="lobby-card world-card">
+              <div class="card-heading">
+                <span>WORLD TOUR</span><span>✧</span>
+              </div>
+              <div class="world-preview">
+                <div class="world-art">
+                  <span id="menuWorldEmoji">🌿</span><i></i>
+                </div>
+                <div>
+                  <small>NEXT DESTINATION</small
+                  ><strong id="menuWorldName">MEADOW</strong>
+                  <p id="menuWorldLevels">LEVELS 01 — 05</p>
+                </div>
+              </div>
+            </div>
+            <button id="settingsBtn" class="settings-link">
+              <span>⚙</span> SETTINGS <b>➜</b>
+            </button>
+          </div>
+        </div>
+        <div class="lobby-bottom">
+          <div class="mission-strip">
+            <span class="mission-icon">🎯</span>
+            <div>
+              <small>YOUR CURRENT MISSION</small
+              ><strong>Clear the arena and unlock the next challenge</strong>
+            </div>
+            <span class="mission-tag">20 LEVELS</span>
+          </div>
+          <div class="control-strip">
+            <span>⌨ ARROW KEYS <small>MOVE</small></span
+            ><span><b>A</b> <small>DROP BOMB</small></span
+            ><span><b>T</b> <small>TAUNT</small></span>
+          </div>
+        </div>
+        <div class="feature-nav">
+          <button id="achievementsBtn" class="feature-button">
+            <span>🏆</span><b>ACHIEVEMENTS</b
+            ><small>YOUR TROPHIES</small></button
+          ><button id="missionsBtn" class="feature-button">
+            <span>🎯</span><b>DAILY MISSIONS</b
+            ><small>EARN FREE COINS</small></button
+          ><button id="worldMapQuickBtn" class="feature-button">
+            <span>🗺️</span><b>WORLD MAP</b><small>EXPLORE 4 WORLDS</small>
+          </button>
+        </div>
+      </section>
+      <section id="levelScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">YOUR PROGRESS</div>
+            <h2>SELECT LEVEL</h2>
+          </div>
+          <button id="levelBack" class="small-btn">← BACK</button>
+        </div>
+        <p class="level-help">
+          Clear a level to unlock the next one. Your progress is saved on this
+          device.
+        </p>
+        <div id="levelGrid" class="level-grid"></div>
+      </section>
+
+      <section id="worldMapScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">EXPLORE THE BATTLE WORLD</div>
+            <h2>WORLD MAP</h2>
+          </div>
+          <button id="worldMapBack" class="small-btn">← BACK</button>
+        </div>
+        <p class="level-help">
+          Four worlds. Twenty battles. Choose any unlocked stage on your
+          journey.
+        </p>
+        <div class="world-map-board">
+          <div class="map-route"></div>
+          <div class="world-map-grid" id="worldMapGrid"></div>
+        </div>
+        <div class="map-legend">
+          <span>🟢 UNLOCKED</span><span>🔒 LOCKED</span
+          ><span>⭐ COMPLETED</span>
+        </div>
+      </section>
+
+      <section id="achievementsScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">PROVE YOUR SKILLS</div>
+            <h2>ACHIEVEMENTS</h2>
+          </div>
+          <button id="achievementsBack" class="small-btn">← BACK</button>
+        </div>
+        <p class="level-help">
+          Earn trophies by playing, winning and mastering the arena.
+        </p>
+        <div id="achievementGrid" class="achievement-grid"></div>
+      </section>
+
+      <section id="missionsScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">FRESH CHALLENGES EVERY DAY</div>
+            <h2>DAILY MISSIONS</h2>
+          </div>
+          <button id="missionsBack" class="small-btn">← BACK</button>
+        </div>
+        <p class="level-help">
+          Complete missions to earn extra coins. Your missions refresh each day.
+        </p>
+        <div id="dailyMissionGrid" class="daily-mission-grid"></div>
+        <p class="mission-reset-note">
+          ⏳ New missions arrive when the date changes on your device.
+        </p>
+      </section>
+
+      <section id="skinScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">CHOOSE YOUR FIGHTER</div>
+            <h2>CHARACTER SELECT</h2>
+          </div>
+          <button id="skinBack" class="small-btn">← BACK</button>
+        </div>
+        <div id="skinGrid" class="skin-grid"></div>
+        <div class="skin-footer">
+          <p id="selectedName">Selected: Shadow Ninja</p>
+          <button id="skinPlay" class="main-btn">LET'S PLAY ▶</button>
+        </div>
+      </section>
+
+      <section id="settingsScreen" class="screen hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MAKE IT YOURS</div>
+            <h2>SETTINGS</h2>
+          </div>
+          <button id="settingsBack" class="small-btn">← BACK</button>
+        </div>
+        <div class="settings-panel">
+          <div class="setting-row theme-setting">
+            <span>Appearance</span
+            ><button
+              id="themeToggle"
+              class="theme-toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              ☀️ LIGHT MODE
+            </button>
+          </div>
+          <label class="setting-row"
+            >Sound effects
+            <input id="soundToggle" type="checkbox" checked /></label
+          ><label class="setting-row"
+            >Background music <input id="musicToggle" type="checkbox" /></label
+          ><label class="setting-row"
+            >Screen shake <input id="shakeToggle" type="checkbox" checked
+          /></label>
+          <p class="level-help">
+            Progress, coins, XP and unlocked skins are saved on this device.
+          </p>
+          <button id="resetSaveBtn" class="secondary-btn">
+            RESET LOCAL SAVE
+          </button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <div class="game-top">
+          <div>
+            <div class="eyebrow">BATTLEFIELD</div>
+            <h2>BOMBER ARENA</h2>
+          </div>
+          <div class="game-actions">
+            <div class="level-readout" id="levelText">LEVEL 1 / 20</div>
+            <div id="scoreText">ENEMIES: 3</div>
+            <div class="level-readout" id="arenaName">MEADOW</div>
+            <button id="pauseBtn" class="small-btn" aria-label="Pause">
+              Ⅱ
+            </button>
+            <button id="exitBtn" class="small-btn" aria-label="Exit">✕</button>
+          </div>
+        </div>
+        <div class="arena-frame">
+          <canvas id="gameCanvas" width="780" height="540"></canvas>
+          <div id="pauseOverlay" class="game-overlay hidden">
+            <h2>PAUSED</h2>
+            <button id="resumeBtn" class="main-btn">RESUME</button>
+            <button id="restartBtn" class="secondary-btn">RESTART LEVEL</button>
+            <button id="menuBtn" class="secondary-btn">MAIN MENU</button>
+          </div>
+          <div id="endOverlay" class="game-overlay hidden">
+            <h2 id="endTitle">GAME OVER</h2>
+            <p id="endMessage">Try again!</p>
+            <button id="nextBtn" class="main-btn hidden">NEXT LEVEL ▶</button>
+            <button id="againBtn" class="main-btn">TRY AGAIN</button>
+            <button id="endMenuBtn" class="secondary-btn">MAIN MENU</button>
+          </div>
+        </div>
+        <div class="game-bottom">
+          <div class="desktop-hint">
+            <span>↑ ↓ ← → <small>MOVE</small></span
+            ><span>A <small>BOMB</small></span
+            ><span>T <small>TAUNT</small></span>
+          </div>
+          <div class="mobile-controls">
+            <div class="dpad">
+              <button class="dir up" data-dir="up">▲</button>
+              <button class="dir left" data-dir="left">◀</button>
+              <button class="dir down" data-dir="down">▼</button>
+              <button class="dir right" data-dir="right">▶</button>
+            </div>
+            <div class="action-buttons">
+              <button id="tauntBtn" class="taunt-button">
+                <span>😈</span><small>TAUNT</small>
+              </button>
+              <button id="bombBtn" class="bomb-button">
+                <span>💣</span><small>A</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="about-footer">
+        <details>
+          <summary>ABOUT THE CREATOR</summary>
+          <p>
+            <strong>Abubakr — Student Developer.</strong> Passionate about web
+            development, creative projects and game development.
+          </p>
+          <p>
+            BOMBER ARENA is a browser-based 2D game built with HTML, CSS and
+            JavaScript. It is part of my journey in learning programming and
+            turning ideas into playable experiences.
+          </p>
+          <span>BUILT WITH CURIOSITY. POWERED BY CODE.</span>
+        </details>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
